@@ -1,0 +1,62 @@
+Ares NTSC N64, no DD or IPL, modeled SC64, 128 MiB exFAT lab images
+DRDJ01 English-only patch. Launcher entry. Original menu reset not measured.
+Prior full copy = 5e41734409e44b9eb8919e4c132d2e3e64b5bada.
+Logical save provision 64,931,840 -> 32,768 bytes (-99.9495%).
+Excludes common original, filesystem allocation rounding and menu files.
+61 usable distinct 512-byte sectors, 24 used (12,288 bytes payload).
+NDD unchanged f68d6a1e14e29ceeefcd7da914809e8294dd8550af5993eab1d5e74f7cba9c12
+all changes confined to overlay at SD sector 127177
+generation 24 mapped sectors 24 changed bytes 844
+
+Registration through two live articles, counts of modeled SD sector operations
+                frames   reads   writes   USB exchanges incl polls
+full copy         9307    8136      515     12068
+overlay           7035    8139       48     12271
+Different input pacing. No speedup inferred from frames or USB polls.
+Writes down 90.68%, 263680 -> 24576 bytes, excluding file creation.
+Both runs returned HTTP 200. Local config and member fixtures, private reader.
+HTTP POST /servlet/GetCommunicationConfig
+HTTP response 200 188
+HTTP POST /servlet/CheckMember
+HTTP response 200 25
+HTTP GET /v/BR00011/index.html
+HTTP response 200 242
+HTTP GET /read
+HTTP response 200 1292
+HTTP GET /read
+HTTP response 200 12242
+GET /read.php?a=https%3A%2F%2Fwww.iana.org%2Fhelp%2Fexample-domains
+GET /read.php?a=https%3A%2F%2Fwww.w3.org%2FHistory%2F1989%2Fproposal.html
+
+Interleaved saved-profile cold boots, identical 1682 frames, independent
+copies of populated cards. Includes process startup, excludes image cloning.
+Host seconds, SD reads, SD writes
+full 12.153 7098 0
+cow 11.848 7101 0
+full 11.636 7098 0
+cow 11.516 7101 0
+full 10.985 7098 0
+cow 11.49 7101 0
+Median full 11.636 s vs COW 11.516 s. Variation exceeds difference.
+First COW screenshot empty. Second matched baseline pixel for pixel (EE).
+No inference about physical card latency, wear or power-loss behavior.
+
+N64 cross-sector media probe, pass 0 write, pass 1 cold restart.
+Filename, pass, SD reads, SD writes, guest status. Base SHA256 below each.
+NUD-DRDJ01-JPN.ndd 0 819 4 probe 0000600d
+NUD-DRDJ01-JPN.ndd 1 817 0 probe 0000600d
+base unchanged cbf11e7ca1bae6dcc06714fa06e766ec925cf5068553a9db1a81caa17409a011
+SM64Disk-patched.ndd 0 819 4 probe 0000600d
+SM64Disk-patched.ndd 1 817 0 probe 0000600d
+base unchanged fe5a6c4c6a7e0cc85c8bfd55021c79c2ec0b92b828dafbe409e368cbf85423af
+NUD-DSCJ-JPN (Disk T+Eng2017-11-01)(VWFv0.6.38).ndd 0 819 4 probe 0000600d
+NUD-DSCJ-JPN (Disk T+Eng2017-11-01)(VWFv0.6.38).ndd 1 817 0 probe 0000600d
+base unchanged 3a15440157041bd27d38c220c47e543faaa9e515b0a4b5e8f17c8af3d26a8e60
+NUD-DMBJ-JPN.ndd 0 819 4 probe 0000600d
+NUD-DMBJ-JPN.ndd 1 817 0 probe 0000600d
+base unchanged f6173909321f576d59f4360f606b0107e059cca754b1c1666b703265442dbcb0
+0bafd22452bef5b69f282789bf63b8f7fa81f75982c0ae579f61e0d6f774508b  menu/launcher.z64
+08800cf29f3b0901921e85419b2494dacab8e8bb8aca7c42222e29cc4f5f4574  menu/cowprobe.z64
+06082563a2b1c15a4519eff395927b80bdb32c05da40bcaeb5321c50114ec064  menu/sc64.drv
+8823577bba0325e04d42aaac5d8bd5bdcb6f20d20664aa3fcccdd0d48ed90883  menu/sc64menu.n64
+4fca8a581dae3e89c391c3ab04edce4dea0781b800e167b7324bb51d5e59f687  menu/Randnet-SC64.zip
