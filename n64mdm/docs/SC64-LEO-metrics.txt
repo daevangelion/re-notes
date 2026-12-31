@@ -1,0 +1,76 @@
+SC64 LEO cartridge laboratory
+Ares NTSC base N64, 8 MiB, SC64=1 NO_DD=1, no drive, no IPL.
+ExFAT card 128 MiB per title. SD operations include launcher and FatFs.
+Pad frames count Ares run calls, not physical time or rendered game frames.
+Each cold test starts a new process on saved card data.
+Base comparisons and overlay integrity checks via titles/audit.py.
+
+                             SD sectors
+Replay             frames   reads writes
+DMBJ                 6614     9911     74
+DMBJ-reload          6258     6227      0
+SM64                 2558    11384      0
+SM64-copy            1825     9775      2
+SM64-reload          1267     9743      0
+SimC                 7807    32047    650
+SimC-reload          3305    22311      0
+
+DMBJ
+Entered options, changed cursor speed, opened disk transfer and bonus artwork.
+Saved the bicycle to the first blue container. The second launch showed 1%
+used and the bicycle thumbnail in the work-name screen. No network test.
+The settings change alone generated no sector writes before the artwork save.
+
+SM64 WigglerFix
+Entered file A, moved forward and jumped outside the castle.
+A separate run copied the existing 42-star A slot to B, initially NEW.
+The third launch showed 42 stars in B. File-copy persistence only.
+No new star was earned or saved in gameplay.
+
+SimCity 64 VWF English
+Started Practice, named the mayor and city and queried a road.
+Observed the Query panel, coordinates 51,76, traffic 16 and land value $109.
+Opened File and Save As and selected A-1 on a disposable image.
+The save-complete screen showed mayor A, city AA, population 1440,
+funds 20000, date 2000-06-21 12:00. Resume showed the same A-1 metadata.
+Pressed A and loaded the city. HUD population and balance matched.
+The cold process used a clone of a diagnostic replay's populated card.
+Its complete 128 MiB matched the card from the rendered save run byte for
+byte. The diagnostic replay suppressed drawing for debugging. Reported
+SD counts come from the rendered runs. The cold launch issued no writes.
+Matched card SHA256 before and after reload
+624dd51e0912e3ac15d4bff16aa8ea59eac1b13a141c3d586f2de7842e50ba00
+
+Storage audit
+Each input NDD was 64,931,840 bytes. All base files matched their originals.
+Bytes reserved are logical file sizes. Active slots are sectors with data.
+Each commit writes one payload sector and one directory sector.
+
+Profile  reserved   banks used  peak slots  commits   mapped   changed bytes
+DMBJ       32,768          1          37       37       37       16,190
+SM64       32,768          1           1        1        1           52
+SimC    2,097,152         15          33      325      312       39,638
+
+Compared with a separate full writable copy, the two small overlays save
+99.95% of logical space per disk. The 2 MiB SimCity overlay saves 96.77%.
+Excludes the immutable base, common launcher, driver, FAT allocation and SD slack.
+
+Controls
+Bad boot CRC, wrong module and wrong overlay size all rejected before writing.
+crc b'probe 00000007' 0
+module b'probe 00000102' 0
+size b'probe 00000105' 0
+SM64 2 hooks, 3088 non-padded bytes
+DMBJ 14 hooks, 3264 non-padded bytes
+SimC 12 hooks, 4064 non-padded bytes
+
+Scope
+Booted launcher directly, with an SC64 command model and software RDP.
+No physical flashcart, menu reset, power-loss or disk swap test.
+Rendering defects include broken textures, occasional missing pointers,
+striping and heavy city map corruption. These are functional smoke tests.
+5cff32eb0bb4151a5b762427c99eaee150b25e6be1a045b955fd6242988b4ebb  titles/launcher.z64
+d8913b6e9092644e304b481692384a517533853c4c7d991fc212d2098d5c0ee6  titles/DMBJ.drv
+be210a266c81651d35ffcf4f0c5659c35c65597b1f827a2e4ef99fdef1cb3c1d  titles/SM64.drv
+b73dd3fc296ce1e9118cb8359579d4b11bf5850083e8babb7f21d003bdb62c99  titles/SimC.drv
+ba3fb3bbd2c72819329b79179c7dae413206bf4823ee6567456f3236d32d9ad2  titles/SC64-LEO.zip
